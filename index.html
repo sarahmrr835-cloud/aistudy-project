@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="authGate" class="modal-overlay">
+        <div class="modal-container">
+            <h2>🤖 AI Study Assistant</h2>
+            <p>Accelerate your learning instantly.</p>
+            <form id="loginForm">
+                <input type="text" id="usernameField" placeholder="Enter Username" required>
+                <input type="password" id="passwordField" placeholder="Enter Password" required>
+                <button type="submit">Initialize Assistant</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="brand">
+            <h1>🤖 AI Study Companion</h1>
+        </div>
+
+        <div class="user-meta">
+            <span id="queriesBadge" class="badge-queries">⚡ 0 AI Queries</span>
+            <span id="userBadge" class="badge-user">student_sara</span>
+            <button id="themeToggleBtn">🌙 Mode</button>
+            <button onclick="sessionSignout()" class="btn-danger">Sign Out</button>
+        </div>
+    </header>
+
+    <div id="notificationContainer" class="toast-wrapper"></div>
+
+    <main class="main-layout">
+
+        <section class="left-panel">
+
+            <div class="panel-card profile-summary">
+                <div class="academic-avatar">🎓</div>
+                <h3 id="studentNameText">@student_sara</h3>
+                <p class="academic-status">Active AI Scholar</p>
+            </div>
+
+            <div class="panel-card">
+                <h3>Structured Query Topics</h3>
+                <div id="historyLogsBox" class="history-container"></div>
+            </div>
+
+            <!-- Upload Study Material -->
+            <div class="panel-card">
+
+                <h3>📄 Upload Study Material</h3>
+
+                <input type="file" id="studyFile" accept=".pdf,.txt">
+
+                <button id="analyzeFileBtn">
+                    Analyze Document
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="right-panel">
+
+            <div class="chat-card">
+
+                <div class="chat-header">
+                    <h2>💬 AI Academic Chat Sandbox</h2>
+                    <span class="status-indicator">● Online</span>
+                </div>
+
+                <div id="chatFeedBox" class="chat-feed">
+                    <div class="message ai-message">
+                        <p>
+                            Hello! I am your AI Study Assistant.
+                            Type a topic below or click any topic on the left to learn instantly!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <form id="chatForm" class="chat-input-row">
+                    <input type="text" id="userInputText" placeholder="Ask about javascript, html, css, or math..."
+                        required>
+
+                    <button type="submit">
+                        Ask AI 🚀
+                    </button>
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
